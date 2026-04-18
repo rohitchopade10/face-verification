@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceID Employee Verification</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-white">Face</span><span class="brand-blue">ID</span>
+      </div>
+      <p class="brand-subtitle">Employee identity and access verification</p>
+
+      <div class="side-card">
+        <h3>Enrollment Policy</h3>
+        <ul>
+          <li>Live face required for first registration</li>
+          <li>Blink + head left + head right</li>
+          <li>Single employee ID per profile</li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h3>Verification Policy</h3>
+        <ul>
+          <li>Returning employee verification only</li>
+          <li>No liveness challenge required</li>
+          <li>Real-time descriptor match</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Nexalink Face Auth</h1>
+          <p>Secure employee onboarding and daily verification</p>
+        </div>
+        <div class="status-pill" id="systemStatus">System Ready</div>
+      </div>
+
+      <div class="content-grid">
+        <section class="camera-panel">
+          <div class="panel-header">
+            <h2>Live Camera</h2>
+            <span class="panel-badge" id="cameraBadge">Idle</span>
+          </div>
+
+          <div class="video-wrapper">
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+          </div>
+
+          <div class="camera-note">
+            Keep face centered and well-lit for best accuracy.
+          </div>
+        </section>
+
+        <section class="control-panel">
+          <div class="panel-header">
+            <h2>Employee Actions</h2>
+            <span class="panel-badge panel-badge-blue">Realtime</span>
+          </div>
+
+          <label class="input-label">Employee ID</label>
+          <input type="text" id="userId" class="input-box" placeholder="Enter employee ID" />
+
+          <div class="button-grid">
+            <button id="startBtn" class="btn btn-dark">Start Camera</button>
+            <button id="resetBtn" class="btn btn-outline">Reset Liveness</button>
+            <button id="enrollBtn" class="btn btn-green" disabled>Register Employee</button>
+            <button id="verifyBtn" class="btn btn-blue">Verify Employee</button>
+          </div>
+
+          <div class="status-card">
+            <h3>System Status</h3>
+
+            <div class="status-row">
+              <span>Camera</span>
+              <span id="cameraStatus">Not started</span>
+            </div>
+
+            <div class="status-row">
+              <span>Models</span>
+              <span id="modelStatus">Not loaded</span>
+            </div>
+
+            <div class="status-row">
+              <span>Face</span>
+              <span id="faceStatus">Not detected</span>
+            </div>
+
+            <div class="status-row">
+              <span>Enrollment Liveness</span>
+              <span id="livenessStatus">Waiting...</span>
+            </div>
+
+            <div class="status-row">
+              <span>Verification Result</span>
+              <span id="matchStatus">Not checked</span>
+            </div>
+          </div>
+
+          <div class="instruction-card">
+            <h3>How it works</h3>
+            <ol>
+              <li>Start camera</li>
+              <li>For first registration: blink, turn left, turn right</li>
+              <li>Click Register Employee</li>
+              <li>For existing employee: click Verify Employee directly</li>
+            </ol>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
